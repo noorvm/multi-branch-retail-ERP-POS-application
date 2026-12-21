@@ -1,11 +1,17 @@
 import { FaRegUserCircle } from "react-icons/fa";
 import { TbLockPassword } from "react-icons/tb";
+import { useState } from "react";
+import Admin from "../user/Admin";
+import Staff from "../user/Staff";
 import "./Login.css"
 
-function Login(){
+function Login( ){
+    const [user, setUser] = useState("");
 
     return(
         <div className="Container">
+            {user ==="admin" ? (<Admin />) : user==="staff" ? (<Staff/>) : (
+                <>
             <div className="header">
                 <div className="text">User Login </div>
                 <div className="underline"></div>
@@ -16,6 +22,8 @@ function Login(){
                     <input 
                         type="text"
                         placeholder="Enter Your Mail" 
+                        value={user}
+                        onChange={(e)=>setUser(e.target.value)}
                     />
                 </div>
                 <div className="input">
@@ -28,7 +36,9 @@ function Login(){
                 </div>
                 <div className="submit-container">
                     <button className="submit">Login</button>
-                </div>            
+                </div>
+                </>  
+            )}           
         </div>
     );
 }
